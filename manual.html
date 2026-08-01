@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>取扱説明書 - Premium CMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; }
+        .hero { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px 0; border-radius: 12px; margin-bottom: 30px; }
+        .step-card { border-left: 5px solid #0d6efd; margin-bottom: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .step-title { font-weight: bold; margin-bottom: 15px; }
+        .highlight-box { background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="hero text-center shadow-sm">
+        <h1 class="display-5 fw-bold">Premium CMS 取扱説明書</h1>
+        <p class="lead mb-0">維持費ゼロで動く「最新のサーバーレスWebサイト」の公開手順</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="highlight-box">
+                <h5 class="fw-bold">💡 なぜNetlifyやGitHubを使うの？（重要）</h5>
+                <p class="mb-0">従来のシステムでは、毎月数千円の「レンタルサーバー（エックスサーバー等）」を契約する必要がありました。本システムは<strong>「Decap CMS」</strong>という最新技術を採用しており、<strong>完全無料のGitHub（データ保存場所）とNetlify（管理画面のログインシステム）</strong>を組み合わせることで、月額費用ゼロでプロ仕様のWebサイトと更新画面（CMS）を運用できます。</p>
+            </div>
+
+            <div class="card step-card border-0">
+                <div class="card-body p-4">
+                    <h3 class="h4 text-primary step-title">ステップ1：GitHubへのアップロード（データの保存場所）</h3>
+                    <p>まず、ホームページのデータを保存するための「倉庫」を用意します。</p>
+                    <ol>
+                        <li><a href="https://github.com/" target="_blank" class="fw-bold">GitHub（https://github.com/）</a> にアクセスし、無料アカウントを作成します。</li>
+                        <li>ログイン後、画面右上の「+」ボタンから「New repository」をクリックし、以下の図を参考に空のリポジトリを作成します。</li>
+                        
+                        <div style="border:1px solid #d0d7de; border-radius:6px; padding:20px; background-color:#f6f8fa; margin: 20px 0; max-width: 600px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h5 style="font-size: 18px; margin-bottom: 20px; font-weight: 600; border-bottom: 1px solid #d0d7de; padding-bottom: 10px;">Create a new repository</h5>
+                            
+                            <div style="margin-bottom: 25px;">
+                                <label style="font-weight: 600; font-size: 14px; display: block; margin-bottom: 5px;">Repository name *</label>
+                                <input type="text" value="valuenest-lp" disabled style="width: 100%; max-width: 350px; padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 6px; background-color: #fff; color: #24292f; font-family: monospace; font-size: 14px;">
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 8px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 ここに「valuenest-lp」など好きな名前を半角英数で入力！
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 25px;">
+                                <label style="font-weight: 600; font-size: 14px; display: block; margin-bottom: 5px;">Description <span style="font-weight: normal; color: #57606a;">(optional)</span></label>
+                                <input type="text" disabled style="width: 100%; padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 6px; background-color: #fff; color: #24292f; font-size: 14px;">
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 8px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 Description（説明）は空欄のままでOK！何も入力しなくて大丈夫です。
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 25px;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 10px;">Choose visibility *</div>
+                                <div style="border: 1px solid #0969da; border-radius: 6px; padding: 12px; background-color: #fff; display: flex; align-items: center;">
+                                    <input type="radio" checked disabled style="margin-right: 12px; cursor: not-allowed;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 14px;">Public</div>
+                                        <div style="font-size: 12px; color: #57606a;">Anyone on the internet can see this repository.</div>
+                                    </div>
+                                </div>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 8px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 最初から選ばれている「Public」のままでOK！
+                                </div>
+                            </div>
+                            
+                            <hr style="border-top: 1px solid #d0d7de; margin: 20px 0;">
+
+                            <div style="margin-bottom: 25px;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 10px;">Initialize this repository with:</div>
+                                <label style="display: flex; align-items: center; cursor: not-allowed; opacity: 0.7;">
+                                    <input type="checkbox" disabled style="margin-right: 12px;">
+                                    <span style="font-size: 14px; font-weight: 600;">Add a README file</span>
+                                </label>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 8px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 「チェックを外したまま」にして完全に空っぽの倉庫を作ります！
+                                </div>
+                            </div>
+
+                            <div style="text-align: right; margin-top: 20px; border-top: 1px solid #d0d7de; padding-top: 20px;">
+                                <button disabled style="background-color: #2da44e; color: #fff; border: 1px solid rgba(27,31,36,0.15); border-radius: 6px; padding: 8px 16px; font-size: 14px; font-weight: 600; opacity: 0.9;">Create repository</button>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 10px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 最後にこの緑のボタンをクリックして完成！
+                                </div>
+                            </div>
+                        </div>
+
+                        <li>緑のボタンを押して完成すると画面が切り替わります。画面の中央付近にある<strong>青い枠</strong>を探し、その中にある<strong>「uploading an existing file」</strong>という青い文字をクリックします。</li>
+                        
+                        <div style="border: 1px solid #bbdfff; border-radius: 6px; padding: 20px; background-color: #ddf4ff; margin: 20px 0; max-width: 600px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h5 style="font-size: 16px; margin-bottom: 15px; font-weight: 600; color: #24292f;">Quick setup — if you've done this kind of thing before</h5>
+                            <div style="background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 12px; display: inline-block; margin-bottom: 15px; font-size: 13px; color: #57606a;">
+                                https://github.com/.../valuenest-lp.git
+                            </div>
+                            <div style="font-size: 14px; color: #24292f;">
+                                Get started by <span style="color: #0969da;">creating a new file</span> or <span style="color: #0969da; font-weight: bold; background-color: #ffebe9; padding: 2px 4px; border-radius: 4px; border: 1px solid #ff8182; text-decoration: underline;">uploading an existing file</span>.
+                            </div>
+                            <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 15px;">
+                                ⬆️ この青いリンク（uploading an existing file）をクリックします！
+                            </div>
+                        </div>
+
+                        <li>画面が切り替わったら、先ほどダウンロードしたZIPファイルを<strong>必ず「解凍（展開）」</strong>し、中に入っている<strong>「すべてのファイルやフォルダ（index.html や adminフォルダ等）」をまとめてドラッグ＆ドロップ</strong>します。</li>
+                        
+                        <div style="background-color: #fff5f5; border-left: 4px solid #d1242f; padding: 15px; margin: 15px 0; max-width: 600px;">
+                            <div style="font-weight: bold; color: #d1242f; margin-bottom: 10px;">⚠️ 【超重要】ドラッグ＆ドロップする際のご注意</div>
+                            <p style="font-size: 13px; margin-bottom: 10px;">「valuenest_premium」といった<strong>大元のフォルダごとドラッグするのは絶対にNG</strong>です！（エラーになりサイトが表示されなくなります）<br>
+                            必ずフォルダをダブルクリックして開き、<strong>中に入っているファイル（admin、index.htmlなど）をすべて選択した状態</strong>で、1つずつではなく「まとめて一気に」ドラッグしてください。</p>
+                            
+                            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                                <div style="flex: 1; border: 1px solid #d1242f; border-radius: 6px; padding: 10px; background-color: #fff;">
+                                    <div style="text-align: center; color: #d1242f; font-weight: bold; margin-bottom: 10px; font-size: 14px;">❌ これはダメ（エラーになります）</div>
+                                    <div style="display: flex; align-items: center; background-color: #0060df; color: white; padding: 5px 10px; border-radius: 4px; font-size: 13px;">
+                                        📁 valuenest_premium (18)
+                                    </div>
+                                    <div style="font-size: 11px; color: #555; margin-top: 5px;">大元のフォルダごと入れるのはNG</div>
+                                </div>
+                                <div style="flex: 1; border: 1px solid #198754; border-radius: 6px; padding: 10px; background-color: #fff;">
+                                    <div style="text-align: center; color: #198754; font-weight: bold; margin-bottom: 10px; font-size: 14px;">⭕️ 正解はこちら</div>
+                                    <div style="display: flex; flex-direction: column; gap: 3px;">
+                                        <div style="display: flex; align-items: center; background-color: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-size: 12px;">📁 admin</div>
+                                        <div style="display: flex; align-items: center; background-color: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-size: 12px;">📁 uploads</div>
+                                        <div style="display: flex; align-items: center; background-color: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-size: 12px;">📄 index.html</div>
+                                        <div style="display: flex; align-items: center; background-color: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-size: 12px;">📄 manual.html</div>
+                                        <div style="display: flex; align-items: center; background-color: #e3f2fd; padding: 3px 8px; border-radius: 4px; font-size: 12px;">📄 data.json</div>
+                                    </div>
+                                    <div style="font-size: 11px; color: #555; margin-top: 5px;">フォルダを開いて「中身すべて」を選択し、一気にドラッグ！</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="border: 2px dashed #d0d7de; border-radius: 6px; padding: 40px 20px; background-color: #f6f8fa; margin: 20px 0; max-width: 600px; text-align: center;">
+                            <div style="font-size: 32px; margin-bottom: 15px;">📄</div>
+                            <div style="font-size: 18px; font-weight: 600; color: #0969da;">Drag files here to add them to your repository</div>
+                            <div style="font-size: 14px; color: #57606a; margin-top: 5px;">Or choose your files</div>
+                            <div style="color: #d1242f; font-size: 14px; font-weight: bold; margin-top: 25px; background: #ffebe9; padding: 12px; border-radius: 4px; display: inline-block;">
+                                🔴 ここ（グレーの枠の中）に、選択した「中身すべて」をドラッグ＆ドロップ！<br>
+                            </div>
+                        </div>
+
+                        <li>数十個のファイルがズラーっと一覧で読み込まれたら、画面の一番下にある緑色の<strong>「Commit changes」</strong>ボタンを押して保存します。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card step-card border-0" style="border-left-color: #198754;">
+                <div class="card-body p-4">
+                    <h3 class="h4 text-success step-title">ステップ2：Netlify（無料サーバー）との連携と公開</h3>
+                    <p>次に、GitHubに置いたデータを全世界に公開し、更新機能を持たせます。</p>
+                    <ol>
+                        <li><a href="https://www.netlify.com/" target="_blank" class="fw-bold">Netlify（https://www.netlify.com/）</a> にアクセスし、「Sign up」をクリックすると以下の登録画面が出ます。先ほど作った<strong>GitHubアカウントでログイン（連携）</strong>します。</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 35px 25px; background-color: #fff; margin: 20px 0; max-width: 400px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.05);">
+                            <h4 style="font-size: 22px; font-weight: bold; margin-bottom: 5px; color: #1e1e1e;">The launch center for</h4>
+                            <h4 style="font-size: 22px; font-weight: bold; color: #00c7b7; margin-bottom: 30px;">first-time builders</h4>
+                            
+                            <div style="font-size: 14px; margin-bottom: 15px; color: #555;">Start for free</div>
+                            
+                            <button disabled style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                <span style="margin-right: 8px;">🇬</span> Sign up with Google
+                            </button>
+                            
+                            <div style="border: 2px solid #ff8182; border-radius: 6px; padding: 4px; margin-bottom: 5px;">
+                                <button disabled style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; color: #24292f; font-weight: 600; font-size: 14px;">
+                                    <span style="margin-right: 8px;">🐙</span> Sign up with GitHub
+                                </button>
+                            </div>
+                            <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-bottom: 15px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                ⬆️ ここ（Sign up with GitHub）をクリック！
+                            </div>
+
+                            <button disabled style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                <span style="margin-right: 8px;">🦊</span> Sign up with GitLab
+                            </button>
+                            <button disabled style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                <span style="margin-right: 8px;">🪣</span> Sign up with Bitbucket
+                            </button>
+                        </div>
+                        
+                        <div style="background-color: #f0fdfc; border-left: 4px solid #00c7b7; padding: 15px; margin: 25px 0; max-width: 650px;">
+                            <h5 style="font-weight: bold; font-size: 15px; margin-bottom: 10px; color: #003334;">💡 すでにNetlifyアカウントをお持ちの場合（2回目以降の方）</h5>
+                            <p style="font-size: 13px; margin-bottom: 15px;">「Sign up」または「Log in」を押すと、最初から以下の<strong>「Projects」一覧画面</strong>が開く場合があります。その場合は画面右上の<strong>「Add new project」</strong>ボタンをクリックしてください。</p>
+                            
+                            <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 20px; background-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: relative; margin-bottom: 25px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px;">
+                                    <div style="font-weight: bold; font-size: 18px; color: #1e1e1e;">Projects</div>
+                                    <button disabled style="background-color: #a4f5eb; color: #003334; border: none; border-radius: 6px; padding: 8px 16px; font-weight: bold; font-size: 13px;">Add new project</button>
+                                </div>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; background: #ffebe9; padding: 6px 10px; border-radius: 4px; position: absolute; right: 20px; top: 65px; z-index: 10;">
+                                    🔴 1. 2回目以降の方はこちらをクリック！
+                                </div>
+                                <div style="display: flex; border: 1px solid #eee; border-radius: 6px; padding: 15px; margin-top: 50px;">
+                                    <div style="margin-right: 15px; width: 40px; height: 30px; background: #eee; border-radius: 4px;"></div>
+                                    <div>
+                                        <div style="font-weight: bold; font-size: 14px; color: #1e1e1e;">過去のプロジェクト名...</div>
+                                        <div style="font-size: 12px; color: #888;">Deploys from GitHub</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <p style="font-size: 13px; margin-bottom: 15px;">すると<strong>「Let's create your new project」</strong>という画面に切り替わります。画面中央付近にある<strong>「Import a Git repository」</strong>の項目から<strong>「GitHub」</strong>をクリックすれば、その後の流れは（初めての方と）同じです。</p>
+                            
+                            <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                                <h4 style="font-size: 22px; font-weight: bold; margin-bottom: 25px; color: #1e1e1e;">Let's create your new project</h4>
+                                
+                                <div style="margin-bottom: 15px;">
+                                    <h5 style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #1e1e1e;">Import a Git repository</h5>
+                                    
+                                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                        <div style="border: 2px solid #ff8182; border-radius: 6px; padding: 2px;">
+                                            <button disabled style="padding: 8px 25px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                                <span style="margin-right: 5px;">🐙</span> GitHub
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <button disabled style="padding: 8px 25px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                                <span style="margin-right: 5px;">🦊</span> GitLab
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <button disabled style="padding: 8px 25px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 14px;">
+                                                <span style="margin-right: 5px;">🪣</span> Bitbucket
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 15px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                        🔴 2. 次の画面でここ（GitHub）をクリック！
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <li>アカウントを連携すると、初回のみ以下のような英語のアンケート画面が表示されます。<strong>これはただのアンケートですので、すべて適当に入力・選択して一番下のボタンを押せばOKです！</strong></li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #fff; margin: 20px 0; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="font-size: 20px; font-weight: bold; margin-bottom: 20px; color: #1e1e1e;">Nice to meet you! Let's get acquainted.</h4>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 5px; color: #555;">What is your name?</div>
+                                <input type="text" value="Taro" disabled style="width: 48%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; display: inline-block;">
+                                <input type="text" value="Yamada" disabled style="width: 48%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #f9f9f9; display: inline-block; margin-left: 2%;">
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 5px; color: #555;">How are you planning to use Netlify?</div>
+                                <button disabled style="padding: 8px 15px; border: 2px solid #00c7b7; border-radius: 4px; background: #f0fdfc; color: #00c7b7; font-weight: bold;">Personal</button>
+                                <span style="font-size: 13px; color: #d1242f; font-weight: bold; margin-left: 10px;">← 適当なものをクリック！</span>
+                            </div>
+
+                            <div style="margin-bottom: 15px; color: #888; font-size: 13px; font-style: italic; background: #f6f8fa; padding: 10px; border-radius: 4px;">
+                                （※この下にもいくつか質問が続きますが、すべて適当に選んでOKです）
+                            </div>
+
+                            <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+                                <button disabled style="background-color: #92b1b6; color: #fff; border: none; border-radius: 4px; padding: 12px 24px; font-weight: bold; font-size: 14px;">Continue to deploy</button>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 15px; background: #ffebe9; padding: 8px 12px; border-radius: 4px; display: inline-block;">
+                                    🔴 すべて入力・選択したら、一番下のこのボタンをクリック！
+                                </div>
+                            </div>
+                        </div>
+                        <li>アンケートが終わると「Deploy your first project.」という画面になります。画面の中央下にある「Import a Git repository」の項目から<strong>「GitHub」</strong>をクリックします。</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #fff; margin: 20px 0; max-width: 600px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="font-size: 22px; font-weight: bold; margin-bottom: 5px; color: #1e1e1e;">Deploy your first project.</h4>
+                            <div style="font-size: 14px; margin-bottom: 25px; color: #555;">Not ready yet? <span style="text-decoration: underline; color: #555;">Skip this step for now</span></div>
+                            
+                            <div style="text-align: center; color: #777; margin: 30px 0; font-size: 14px; position: relative;">
+                                <hr style="border-top: 1px solid #eee; position: absolute; width: 100%; top: 8px; z-index: 1;">
+                                <span style="background: #fff; padding: 0 10px; position: relative; z-index: 2;">Bringing your own code?</span>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <h5 style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #1e1e1e;">Import a Git repository</h5>
+                                
+                                <div style="display: flex; gap: 10px;">
+                                    <div style="flex: 1; border: 2px solid #ff8182; border-radius: 6px; padding: 2px;">
+                                        <button disabled style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 13px;">
+                                            <span style="margin-right: 5px;">🐙</span> GitHub
+                                        </button>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <button disabled style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 13px;">
+                                            🦊 GitLab
+                                        </button>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <button disabled style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #333; font-weight: 600; font-size: 13px;">
+                                            🪣 Bitbucket
+                                        </button>
+                                    </div>
+                                </div>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 10px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 ここ（GitHub）をクリック！
+                                </div>
+                            </div>
+                        </div>
+
+                        <li>すると、NetlifyがあなたのGitHubにアクセスするための許可画面（Install Netlify）が開きます。<strong>「All repositories」</strong>が選ばれていることを確認し、そのまま一番下までスクロールして緑色の<strong>「Install」</strong>ボタンを押します。</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #f6f8fa; margin: 20px 0; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                            <div style="margin-bottom: 15px;">
+                                <div style="display: inline-block; background-color: #003334; border-radius: 50%; padding: 15px; width: 60px; height: 60px;">
+                                    <span style="color: #00c7b7; font-size: 24px; font-weight: bold;">-n-</span>
+                                </div>
+                            </div>
+                            <h4 style="font-size: 20px; margin-bottom: 25px; color: #1e1e1e;">Install <span style="color: #0969da;">Netlify</span></h4>
+                            
+                            <div style="background-color: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 20px; text-align: left;">
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 15px; color: #24292f;">for these repositories:</div>
+                                
+                                <div style="display: flex; align-items: flex-start; margin-bottom: 15px;">
+                                    <input type="radio" checked disabled style="margin-top: 4px; margin-right: 10px;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 14px; color: #24292f;">All repositories</div>
+                                        <div style="font-size: 12px; color: #57606a; margin-top: 2px;">This applies to all current and future repositories...</div>
+                                    </div>
+                                </div>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-bottom: 15px; margin-left: 25px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 「All repositories」にチェックが入っていればOK！
+                                </div>
+
+                                <div style="display: flex; align-items: flex-start; margin-bottom: 20px; opacity: 0.6;">
+                                    <input type="radio" disabled style="margin-top: 4px; margin-right: 10px;">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 14px; color: #24292f;">Only select repositories</div>
+                                        <div style="font-size: 12px; color: #57606a; margin-top: 2px;">Select at least one repository...</div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 20px; text-align: center; border-top: 1px solid #d0d7de; padding-top: 20px;">
+                                    <button disabled style="background-color: #2da44e; color: #fff; border: 1px solid rgba(27,31,36,0.15); border-radius: 6px; padding: 8px 16px; font-weight: 600; font-size: 14px; width: 100%;">Install</button>
+                                    <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 10px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                        🔴 画面を一番下までスクロールして、この緑のボタンをクリック！
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <li>※このとき、<strong>「Confirm access」</strong>という画面が出た場合は、GitHubに登録しているメールアドレス宛てに「認証コード（数字）」が届いています。その数字を入力して緑色の<strong>「Verify」</strong>ボタンを押してください。</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #f6f8fa; margin: 20px 0; max-width: 450px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                            <h4 style="font-size: 20px; margin-bottom: 25px; color: #1e1e1e;">Confirm access</h4>
+                            
+                            <div style="background-color: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 20px; text-align: left; margin-bottom: 15px;">
+                                <div style="font-size: 14px; margin-bottom: 15px; color: #24292f;">
+                                    Enter the verification code sent to a**********@gmail.com. If it doesn't appear within a few minutes, check your spam folder.
+                                </div>
+                                <input type="text" value="12345678" disabled style="width: 100%; padding: 10px; border: 2px solid #0969da; border-radius: 6px; background: #fff; color: #24292f; font-family: monospace; font-size: 16px; margin-bottom: 15px;">
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-bottom: 15px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 メールに届いた数字（認証コード）をここに入力！
+                                </div>
+                                
+                                <button disabled style="background-color: #2da44e; color: #fff; border: 1px solid rgba(27,31,36,0.15); border-radius: 6px; padding: 10px 16px; font-weight: 600; font-size: 14px; width: 100%;">Verify</button>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 10px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 最後にこの緑のボタンをクリック！
+                                </div>
+                            </div>
+                        </div>
+
+                        <li>連携が完了すると、Netlifyの画面に戻り<strong>「Let's deploy your project.」</strong>と表示されます。リストの中に先ほど作ったリポジトリ（例：<code>valuenest-lp</code>など）がありますので、それをクリックします。</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #fff; margin: 20px 0; max-width: 600px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="font-size: 22px; font-weight: bold; margin-bottom: 25px; color: #1e1e1e;">Let's deploy your project.</h4>
+                            
+                            <div style="border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; display: flex; align-items: center;">
+                                <div style="background-color: #f6b7c6; border-radius: 50%; width: 24px; height: 24px; margin-right: 10px;"></div>
+                                <span style="font-weight: bold; font-size: 16px;">あなたのアカウント名</span>
+                            </div>
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; border: 1px solid #00c7b7; border-radius: 6px; background-color: #f0fdfc; cursor: pointer;">
+                                <div style="display: flex; align-items: center;">
+                                    <span style="font-size: 20px; margin-right: 15px;">🐙</span>
+                                    <div>
+                                        <div style="font-weight: bold; font-size: 14px; color: #1e1e1e;">valuenest-lp</div>
+                                        <div style="font-size: 12px; color: #555;">HTML</div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center;">
+                                    <span style="font-size: 12px; color: #888; margin-right: 15px;">23 minutes ago</span>
+                                    <span style="background-color: #eee; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-right: 10px;">Public</span>
+                                    <span style="color: #888;">&gt;</span>
+                                </div>
+                            </div>
+                            <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 10px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                🔴 ここ（作成したリポジトリ）をクリック！
+                            </div>
+                        </div>
+
+                        <li>最後に<strong>「Deploy valuenest-lp」</strong>などの青いボタンが出る画面に進みますので、一番下までスクロールしてそのままボタンをクリックします。</li>
+
+                        <li>すると、以下のような<strong>「Project overview」</strong>という画面に自動的に移動します。（見えない裏側でデプロイ処理が始まります）</li>
+                        
+                        <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #f6f8fa; margin: 20px 0; max-width: 650px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex;">
+                            <div style="width: 150px; border-right: 1px solid #d0d7de; padding-right: 15px; margin-right: 20px;">
+                                <div style="font-size: 13px; font-weight: bold; color: #1e1e1e; padding: 8px; border-radius: 4px; background: #e0f2f1; margin-bottom: 5px;">
+                                    <span style="color: #00c7b7; margin-right: 5px;">♦</span> Project overview
+                                </div>
+                                <div style="font-size: 13px; color: #555; padding: 8px;">Project configuration</div>
+                                <div style="font-size: 13px; color: #555; padding: 8px;">Deploys</div>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; gap: 15px;">
+                                    <div style="width: 120px; height: 80px; background-color: #ccd5df; border-radius: 6px;"></div>
+                                    <div>
+                                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                                            <h4 style="font-size: 16px; font-weight: bold; margin: 0; color: #1e1e1e; margin-right: 10px;">golden-profiterole-xxxx</h4>
+                                            <span style="background-color: #d1f4e0; color: #117838; font-size: 11px; padding: 2px 6px; border-radius: 10px; font-weight: bold;">Public</span>
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px;">
+                                            <div style="display: flex; align-items: center;">
+                                                <span style="color: #e27522; margin-right: 8px;">🟠</span>
+                                                <span style="color: #c05c08; font-weight: bold; font-size: 13px;">Project deploy in progress</span>
+                                            </div>
+                                            <div style="font-size: 12px; color: #d1242f; font-weight: bold;">※この表示の時はまだURLがありません。数十秒そのまま待ってから画面を更新（リロード）してください。</div>
+                                            
+                                            <div style="text-align: center; color: #888; font-size: 14px; font-weight: bold; margin: 8px 0; background-color: #f6f8fa; padding: 4px; border-radius: 4px;">↓ 数十秒待つと... URLが出現します ↓</div>
+
+                                            <div style="display: flex; align-items: center; background-color: #f0fdfc; padding: 6px 10px; border-radius: 4px; border-left: 3px solid #00c7b7;">
+                                                <span style="color: #117838; margin-right: 5px;">●</span>
+                                                <span style="color: #117838; font-weight: bold; font-size: 14px; text-decoration: underline;">golden-profiterole-xxxx.netlify.app</span>
+                                            </div>
+                                        </div>
+                                        <div style="font-size: 13px; color: #555;">Deploys from <strong>GitHub</strong>.</div>
+                                    </div>
+                                </div>
+                                <div style="color: #d1242f; font-size: 13px; font-weight: bold; margin-top: 15px; background: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block;">
+                                    🔴 この「緑色のリンク」が出現したらクリック！<br>
+                                    （クリックしてサイトが表示されるか確認しましょう）
+                                </div>
+                            </div>
+                        </div>
+
+                        <li>数十秒待ってから、画面に出ている<strong>緑色のURL（例：<code>https://xxxxx.netlify.app</code>）</strong>をクリックしてみましょう。あなたの世界に一つだけのホームページが開くはずです！</li>
+
+                        <div style="background-color: #fff5f5; border-left: 4px solid #d1242f; padding: 15px; margin: 25px 0; max-width: 650px;">
+                            <h5 style="font-weight: bold; font-size: 15px; margin-bottom: 10px; color: #d1242f;">⚠️ 「Page not found」というエラー画面になった場合</h5>
+                            <p style="font-size: 13px; margin-bottom: 15px;">URLをクリックして以下のようなエラー画面が出た場合、<strong>GitHubにアップロードしたファイルの入れ方が間違っている</strong>可能性が非常に高いです。</p>
+                            
+                            <div style="border: 1px solid #d0d7de; border-radius: 8px; padding: 25px; background-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; margin-bottom: 15px;">
+                                <h4 style="font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #1e1e1e;">Page not found</h4>
+                                <div style="font-size: 13px; color: #555;">Looks like you've followed a broken link or entered a URL that doesn't exist on this site.</div>
+                            </div>
+                            
+                            <p style="font-size: 13px; font-weight: bold; color: #1e1e1e; margin-bottom: 5px;">【原因と解決策】</p>
+                            <p style="font-size: 13px; margin-bottom: 0;">ステップ1でファイルをGitHubにアップロードする際、<strong>「解凍したフォルダごと（1つのフォルダだけ）」</strong>をドラッグしていませんか？<br>
+                            必ずフォルダを開いて、<strong>中に入っているすべてのファイル（index.htmlなど）を選択して</strong>ドラッグしてください。<br>
+                            やり直す場合は、ステップ1から新しいリポジトリを作り直すのが一番確実で早いです！</p>
+                        </div>
+
+                        <div style="background-color: #fff5f5; border-left: 4px solid #d1242f; padding: 15px; margin: 25px 0; max-width: 650px;">
+                            <h5 style="font-weight: bold; font-size: 15px; margin-bottom: 10px; color: #d1242f;">⚠️ 「Project has not yet been deployed」と表示されてURLが出ない場合</h5>
+                            <p style="font-size: 13px; margin-bottom: 15px;">数十秒待ってもURLが出現せず、グレーの文字で<strong>「🔘 Project has not yet been deployed」</strong>と表示されたままになる場合、<strong>GitHub側のリポジトリが空っぽのまま</strong>になっている可能性が非常に高いです。</p>
+                            
+                            <p style="font-size: 13px; font-weight: bold; color: #1e1e1e; margin-bottom: 5px;">【原因と解決策】</p>
+                            <p style="font-size: 13px; margin-bottom: 0;">ステップ1で「Add a README file」にチェックを入れたままリポジトリを作成してしまったり、ファイルをドラッグ＆ドロップした後に一番下の「Commit changes」ボタンを押し忘れていたりしませんか？<br>
+                            GitHubにファイルがアップロードされていないと、Netlifyは表示するサイトがないためこの表示になります。<br>
+                            やり直す場合は、ステップ1から新しいリポジトリを作り直すのが一番確実で早いです！</p>
+                        </div>
+
+                        <div style="background-color: #fff5f5; border-left: 4px solid #d1242f; padding: 15px; margin: 25px 0; max-width: 650px;">
+                            <h5 style="font-weight: bold; font-size: 15px; margin-bottom: 10px; color: #d1242f;">⚠️ ページは開いたが「真っ白」で何も表示されない場合</h5>
+                            <p style="font-size: 13px; margin-bottom: 15px;">URLをクリックしてページ自体は開いたのに、中身が真っ白で何も表示されない場合、<strong>表示に必要なファイルの一部が欠落している</strong>可能性が非常に高いです。</p>
+                            
+                            <p style="font-size: 13px; font-weight: bold; color: #1e1e1e; margin-bottom: 5px;">【原因と解決策】</p>
+                            <p style="font-size: 13px; margin-bottom: 0;">ステップ1のドラッグ＆ドロップの際、すべてのファイルを選択しきれておらず、<code>data.json</code> や <code>admin</code> フォルダなど、表示に必要な重要なファイルがアップロードから漏れてしまっている可能性があります。<br>
+                            一部のファイルが欠けていると、システムが正常に動作せず画面が真っ白になってしまいます。<br>
+                            この場合も、ステップ1から新しいリポジトリを作り直し、確実に「中身のすべてのファイル・フォルダ」を選択して一気にドラッグし直すのが一番確実で早いです！</p>
+                        </div>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card step-card border-0" style="border-left-color: #ffc107;">
+                <div class="card-body p-4">
+                    <h3 class="h4 text-warning step-title" style="color: #d39e00 !important;">ステップ3：管理画面（CMS）の初期設定</h3>
+                    <p>最後に、あなただけが管理画面にログインできるように設定します。<br>
+                    <span style="color: #d1242f; font-size: 13px; font-weight: bold; background-color: #ffebe9; padding: 6px 10px; border-radius: 4px; display: inline-block; margin-top: 10px;">🔴 もし間違えて「Projects」などの一覧画面に戻ってしまった場合は、リストにある自分のサイト名（peppy-douhua-... 等）をクリックすれば元の設定画面に戻れます！</span></p>
+                    <ol>
+                        <li>Netlifyの管理画面上部メニューから<strong>「Site configuration」</strong>を開きます。</li>
+                        <li>左メニューの<strong>「Identity」</strong>を選び、「Enable Identity」をクリックして機能をオンにします。</li>
+                        <li>同じく左メニューの Identity ➔ Services までスクロールし、<strong>「Git Gateway」</strong>の「Enable Git Gateway」をクリックします。</li>
+                        <li>Identity の設定画面上部に戻り、「Invite users」ボタンからご自身のメールアドレスを招待します。</li>
+                        <li>届いたメールのリンクをクリックしてパスワードを設定すれば準備完了です！</li>
+                    </ol>
+                    <div class="mt-4 p-3 bg-light rounded text-center">
+                        <h5 class="fw-bold text-danger">✨ 管理画面へのログイン方法</h5>
+                        <p class="mb-0">あなたのサイトのURLの末尾に <code>/admin/</code> をつけてアクセスしてください。<br>例：<code>https://あなたのサイトURL.netlify.app/admin/</code></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5 mb-5 text-muted">
+                <small>※NetlifyおよびGitHubの仕様変更により、画面のレイアウト等が一部変更となる場合がございます。</small>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

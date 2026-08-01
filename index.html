@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <script src="https://mozilla.github.io/nunjucks/files/nunjucks.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <!-- 画面が一瞬チラつくのを防ぐためのローディング画面 -->
+    <div id="loader" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #fff; display: flex; justify-content: center; align-items: center; z-index: 9999;">
+        <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">Loading...</p>
+    </div>
+
+    <script type="text/template" id="tpl">
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[会社名] | {{ hero.catch_copy }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+    <!-- AIO/GEO Optimization: JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "name": "[会社名]",
+          "telephone": "[電話番号]",
+          "email": "[メールアドレス]",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "[住所]"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {% for item in faq['items'] %}
+            {
+              "@type": "Question",
+              "name": "{{ item.question }}",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "{{ item.answer }}"
+              }
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="font-sans text-gray-800 bg-white antialiased">
+
+    <!-- Header -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span id="cms-header-company" class="text-xl font-bold {{ theme.text_accent_class }} tracking-tight">[会社名]</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                <a href="tel:[電話番号]" id="cms-header-phone" class="font-bold text-gray-700 hover:{{ theme.text_accent_class }} transition">📞 [電話番号]</a>
+                <a href="{{ cta_url }}" onclick="return checkPrivacy(event);" class="px-6 py-2 {{ theme.primary_color_class }} text-white font-bold rounded-full shadow-md {{ theme.primary_color_hover_class }} transition transform hover:-translate-y-0.5">
+                    {{ cta_text }}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 {{ theme.bg_light_class }}">
+        <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row items-center gap-12">
+            <div class="w-full lg:w-1/2 space-y-8 text-center lg:text-left">
+                <h1 id="cms-hero-copy" class="text-4xl lg:text-5xl font-extrabold leading-tight text-gray-900 tracking-tight">
+                    {{ hero.catch_copy | replace('\n', '<br>') | safe }}
+                </h1>
+                <p class="text-lg lg:text-xl text-gray-600 leading-relaxed">
+                    {{ hero.sub_copy }}
+                </p>
+                {% if hero.features_bullets %}
+                <ul class="text-left inline-block space-y-3 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    {% for bullet in hero.features_bullets %}
+                    <li class="flex items-start gap-3">
+                        <svg class="w-6 h-6 {{ theme.text_accent_class }} shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span class="text-gray-700 font-medium">{{ bullet }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <div class="pt-4">
+                    <a href="{{ cta_url }}" target="_top" onclick="return checkPrivacy(event);" class="inline-flex items-center justify-center px-10 py-5 {{ theme.primary_color_class }} text-white font-bold text-lg rounded-full shadow-xl {{ theme.primary_color_hover_class }} transition transform hover:-translate-y-1 w-full sm:w-auto">
+                        {{ cta_text }}
+                    </a>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+                <img id="cms-hero-image" src="https://placehold.jp/333333/ffffff/800x600.png?text=Image" alt="Hero Image" class="w-full h-auto object-cover rounded-2xl shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{{ features.section_title }}</h2>
+                <div class="w-20 h-1 {{ theme.primary_color_class }} mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                {% for item in features['items'] %}
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition">
+                    <div class="w-14 h-14 rounded-full {{ theme.bg_light_class }} flex items-center justify-center mb-6">
+                        <span class="text-2xl font-bold {{ theme.text_accent_class }}">{{ loop.index }}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">{{ item.title }}</h3>
+                    <p class="text-gray-600 leading-relaxed">{{ item.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="py-24 {{ theme.bg_light_class }}">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{{ case_studies.section_title }}</h2>
+                <div class="w-20 h-1 {{ theme.primary_color_class }} mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                {% for item in case_studies['items'] %}
+                <article class="bg-white rounded-2xl shadow-md overflow-hidden flex flex-col h-full hover:shadow-xl transition">
+                    <img src="https://placehold.jp/333333/ffffff/800x600.png?text=Image" alt="Case Study" class="w-full h-48 object-cover">
+                    <div class="p-8 flex flex-col grow">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">{{ item.title }}</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6 line-clamp-3">{{ item.description }}</p>
+                        <button type="button" onclick="openBlogModal(this)" class="mt-auto text-left font-bold {{ theme.text_accent_class }} hover:underline">詳しく読む →</button>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Middle -->
+    <section class="py-20 bg-gray-900 text-white text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">まずは無料でお気軽にご相談ください</h2>
+            <a href="{{ cta_url }}" target="_top" onclick="return checkPrivacy(event);" class="inline-flex items-center justify-center px-10 py-5 {{ theme.primary_color_class }} text-white font-bold text-lg rounded-full shadow-xl {{ theme.primary_color_hover_class }} transition transform hover:-translate-y-1">
+                {{ cta_text }}
+            </a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{{ faq.section_title }}</h2>
+                <div class="w-20 h-1 {{ theme.primary_color_class }} mx-auto rounded"></div>
+            </div>
+            <div class="space-y-6">
+                {% for item in faq['items'] %}
+                <div class="border border-gray-200 rounded-xl p-6 bg-gray-50">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3 flex gap-3">
+                        <span class="{{ theme.text_accent_class }}">Q.</span> {{ item.question }}
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed pl-7 border-l-2 border-gray-200 ml-2">
+                        <span class="font-bold text-gray-400 block mb-1">A.</span> {{ item.answer }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-24 {{ theme.bg_light_class }}">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{{ blog.section_title }}</h2>
+                <div class="w-20 h-1 {{ theme.primary_color_class }} mx-auto rounded"></div>
+            </div>
+            <div id="cms-blog-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {% if blog.get('items') %}
+                    {% for item in blog.get('items') %}
+                    <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col h-full cursor-pointer" onclick="openBlogModal(this)">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-gray-900 mb-2 line-clamp-2">{{ item.title }}</h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow">{{ item.summary }}</p>
+                            <div class="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs text-gray-400">最新記事</span>
+                                <span class="text-sm font-bold {{ theme.text_accent_class }}">続きを読む →</span>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-500 text-center col-span-full py-10">最新の記事を読み込み中...</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 {{ theme.primary_color_class }}">
+        <div class="container mx-auto px-4 max-w-3xl text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">{{ contact.section_title }}</h2>
+            <p class="text-white/90 text-lg mb-12">{{ contact.lead_text }}</p>
+            
+            <div class="bg-white rounded-2xl shadow-2xl p-8 lg:p-12 text-left">
+                <!-- Checkbox -->
+                <div class="flex items-center justify-center gap-2 mb-8 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <input type="checkbox" id="privacy-check" class="w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer">
+                    <label for="privacy-check" class="text-gray-700 font-medium cursor-pointer select-none">個人情報の取り扱いに同意する</label>
+                    <span onclick="document.getElementById('privacy-modal').style.display='flex'" class="text-blue-500 hover:text-blue-700 text-sm underline cursor-pointer ml-2">詳細はこちら</span>
+                </div>
+
+                <!-- Dynamic Contact Form or Button -->
+                {{ contact_form_html | safe }}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <h3 id="cms-footer-company" class="text-2xl font-bold mb-4">[会社名]</h3>
+                <p id="cms-footer-address" class="text-gray-400 mb-2">住所: [住所]</p>
+                <p class="text-gray-400">電話: <a href="tel:[電話番号]" id="cms-footer-phone" class="hover:text-white transition">[電話番号]</a></p>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; <span id="cms-company-name">[会社名]</span> All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Privacy Modal -->
+    <div id="privacy-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background-color: #ffffff; padding: 40px; border-radius: 12px; max-width: 700px; width: 100%; max-height: 80vh; overflow-y: auto; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <span onclick="document.getElementById('privacy-modal').style.display='none'" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #94a3b8; cursor: pointer; line-height: 1;">&times;</span>
+            <h3 style="font-size: 20px; margin-bottom: 20px; color: #334155; text-align: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px;">プライバシーポリシー（個人情報保護方針）</h3>
+            <p style="font-size: 14px; color: #475569; line-height: 1.6;">当方は、お客様の個人情報の保護を第一に考え、以下の通りプライバシーポリシーを定めます。</p>
+            <ol style="font-size: 14px; color: #475569; line-height: 1.6; padding-left: 24px; margin-top: 15px;">
+                <li style="margin-bottom: 12px;"><strong>個人情報の利用目的：</strong>取得した個人情報は、お問い合わせへの対応、およびサービスの提供・案内のためにのみ利用いたします。</li>
+                <li style="margin-bottom: 12px;"><strong>第三者への提供：</strong>法令に基づく場合を除き、お客様の同意なく第三者に個人情報を提供することはありません。</li>
+                <li style="margin-bottom: 12px;"><strong>個人情報の管理：</strong>情報の漏洩、紛失、改ざんを防止するため、適切な安全対策を実施し厳重に管理いたします。</li>
+                <li><strong>開示・訂正・削除：</strong>お客様ご本人からの個人情報の開示、訂正、削除のご請求があった場合、速やかに対応いたします。</li>
+            </ol>
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="document.getElementById('privacy-modal').style.display='none'" style="background-color: #3b82f6; color: white; border: none; padding: 10px 30px; border-radius: 6px; font-size: 14px; cursor: pointer;">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Privacy check
+        function checkPrivacy(event) {
+            const cb = document.getElementById('privacy-check');
+            if (cb && !cb.checked) {
+                alert('個人情報の取り扱いに同意してください。');
+                if (event && event.preventDefault) {
+                    event.preventDefault();
+                }
+                return false;
+            }
+            return true;
+        }
+
+        // Email Form Submit
+        function sendInquiry() {
+            if (!checkPrivacy()) return;
+
+            const name = document.getElementById('contact-name') ? document.getElementById('contact-name').value : '';
+            const phone = document.getElementById('contact-phone') ? document.getElementById('contact-phone').value : '';
+            const email = document.getElementById('contact-email') ? document.getElementById('contact-email').value : '';
+            const msg = document.getElementById('contact-msg') ? document.getElementById('contact-msg').value : '';
+
+            if (!name || !email) {
+                alert('お名前とメールアドレスをご入力ください。');
+                return;
+            }
+
+            const bodyText = `【お問い合わせ内容】\nお名前: ${name}\n電話番号: ${phone}\nメールアドレス: ${email}\nご相談内容:\n${msg}`;
+            const toEmail = "[メールアドレス]"; 
+            const mailtoUrl = `mailto:${toEmail}?subject=${encodeURIComponent("【お問い合わせ】Webサイトより")}&body=${encodeURIComponent(bodyText)}`;
+            
+            alert('メールソフトを起動します。送信をお願いいたします。');
+            
+            const a = document.createElement('a');
+            a.href = mailtoUrl;
+            a.target = '_blank';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function openBlogModal() {
+            alert('これはプレビュー用です。実際には詳細ページが開きます。');
+        }
+    </script>
+</body>
+</html>
+
+    </script>
+    <script>
+        fetch('data.json')
+          .then(r => r.json())
+          .then(data => {
+              nunjucks.configure({ autoescape: false });
+              
+              const target_cta = (data.company_info && data.company_info.cta) ? data.company_info.cta : "お問い合わせ";
+              const cta_url = "hp_before_cta_url";
+              const real_cta_url = (data.company_info && data.company_info.cta_url) ? data.company_info.cta_url.trim() : "";
+              
+              if (target_cta === "メールでお問い合わせ" || !real_cta_url) {
+                  data.contact_form_html = `
+                  <div class="space-y-4">
+                      <div>
+                          <label class="block text-gray-700 font-bold mb-2">お名前 <span class="text-red-500 text-sm">必須</span></label>
+                          <input type="text" id="contact-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="山田 太郎">
+                      </div>
+                      <div>
+                          <label class="block text-gray-700 font-bold mb-2">電話番号</label>
+                          <input type="tel" id="contact-phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="090-1234-5678">
+                      </div>
+                      <div>
+                          <label class="block text-gray-700 font-bold mb-2">メールアドレス <span class="text-red-500 text-sm">必須</span></label>
+                          <input type="email" id="contact-email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="info@example.com">
+                      </div>
+                      <div>
+                          <label class="block text-gray-700 font-bold mb-2">ご相談内容</label>
+                          <textarea id="contact-msg" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="ご自由にご記入ください"></textarea>
+                      </div>
+                      <div class="pt-4 text-center">
+                          <button type="button" onclick="sendInquiry()" class="inline-flex items-center justify-center px-10 py-4 bg-blue-600 text-white font-bold text-lg rounded-xl shadow-lg hover:bg-blue-700 transition transform hover:-translate-y-1 w-full">
+                              上記の内容で送信する
+                          </button>
+                      </div>
+                  </div>
+                  `;
+              } else {
+                  data.contact_form_html = `
+                  <div class="text-center">
+                      <a href="${cta_url}" target="_top" onclick="return checkPrivacy(event);" class="inline-flex items-center justify-center px-12 py-6 bg-orange-500 text-white font-bold text-xl rounded-full shadow-2xl hover:bg-orange-600 transition transform hover:-translate-y-1 w-full sm:w-auto">
+                          ${target_cta}
+                      </a>
+                  </div>
+                  `;
+              }
+              
+              data.cta_text = data.company_info?.cta || "無料簡易診断の申し込み";
+              
+              const tpl = document.getElementById('tpl').innerHTML;
+              let html = nunjucks.renderString(tpl, data);
+              
+              if(data.company_info) {
+                  if(data.company_info.company_name) html = html.replace(/\[会社名\]/g, data.company_info.company_name);
+                  if(data.company_info.phone) html = html.replace(/\[電話番号\]/g, data.company_info.phone);
+                  if(data.company_info.email) html = html.replace(/\[メールアドレス\]/g, data.company_info.email);
+                  if(data.company_info.address) html = html.replace(/\[住所\]/g, data.company_info.address);
+                  if(data.company_info.cta_url) html = html.replace(/hp_before_cta_url/g, data.company_info.cta_url);
+              }
+              
+              document.open();
+              document.write(html);
+              document.close();
+          })
+          .catch(err => {
+              document.getElementById('loader').innerHTML = "<p style='color:red;'>設定ファイルの読み込みに失敗しました。</p>";
+              console.error(err);
+          });
+    </script>
+</body>
+</html>
